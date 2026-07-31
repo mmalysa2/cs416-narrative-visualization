@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Narrative Visualization</title>
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">Narrative Visualization Project</p>
+      <h1>D3 Environment Test</h1>
+
+      <p>
+        This temporary page verifies that D3, GitHub Pages,
+        parameters, and triggers are working correctly.
+      </p>
+    </header>
+
+    <section class="visualization-container">
+      <div class="scene-copy">
+        <h2 id="scene-title">Initial state</h2>
+        <p id="scene-description">
+          Click the button to change the visualization state.
+        </p>
+      </div>
+
+      <svg
+        id="chart"
+        role="img"
+        aria-label="D3 environment test visualization"
+      ></svg>
+    </section>
+
+    <nav class="controls" aria-label="Visualization controls">
+      <button id="test-trigger" type="button">
+        Test Trigger
+      </button>
+    </nav>
+
+    <p id="state-display" class="state-display"></p>
+  </main>
+
+  <!-- Assignment-approved visualization library -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Our own JavaScript -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
