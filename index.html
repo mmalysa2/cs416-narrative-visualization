@@ -15,44 +15,176 @@
 
 <body>
   <main class="page">
-    <header class="page-header">
-      <p class="eyebrow">Narrative Visualization Project</p>
-      <h1>D3 Environment Test</h1>
 
-      <p>
-        This temporary page verifies that D3, GitHub Pages,
-        parameters, and triggers are working correctly.
+    <!-- Project introduction -->
+    <header class="hero">
+      <p class="eyebrow">CS416 Narrative Visualization Project</p>
+
+      <h1>The Collapse of Bear Stearns</h1>
+
+      <p class="subtitle">
+        A Drill-Down narrative view into the collapse of Bear Stearns.
       </p>
     </header>
 
-    <section class="visualization-container">
-      <div class="scene-copy">
-        <h2 id="scene-title">Initial state</h2>
-        <p id="scene-description">
-          Click the button to change the visualization state.
-        </p>
-      </div>
+    <!-- Narrative introduction -->
+    <section class="introduction">
+      <p>
+        Between January 1, 2006 and May 30, 2008, Bear Stearns, a once
+        prominent investment bank, lost 91% of its equity value. This equated to
+        $15.4B of employee, pension, and investor dollars lost due to the stock's 
+        collapse. Bear Stearns was just one of many contributors to the 
+        financial crisis of 2008.
+      </p>
 
-      <svg
-        id="chart"
-        role="img"
-        aria-label="D3 environment test visualization"
-      ></svg>
+      <p>
+        Select a chapter below to examine how the market and analyst
+        consensus reacted during each stage of the collapse.
+      </p>
     </section>
 
-    <nav class="controls" aria-label="Visualization controls">
-      <button id="test-trigger" type="button">
-        Test Trigger
+    <!-- Drill-down chapter controls -->
+    <nav class="chapter-navigation" aria-label="Story chapters">
+
+      <button
+        class="chapter-card"
+        data-scene="warning-signs"
+        type="button"
+      >
+        <span class="chapter-number">01</span>
+        <span class="chapter-title">The Build-Up</span>
+        <span class="chapter-description">
+          Subprime risk remains hidden and the stock continues to rally
+        </span>
       </button>
+
+      <button
+        class="chapter-card"
+        data-scene="late-deterioration"
+        type="button"
+      >
+        <span class="chapter-number">02</span>
+        <span class="chapter-title">Late-2007 Deterioration</span>
+        <span class="chapter-description">
+          Cracks begin to form
+        </span>
+      </button>
+
+      <button
+        class="chapter-card"
+        data-scene="collapse"
+        type="button"
+      >
+        <span class="chapter-number">03</span>
+        <span class="chapter-title">The Collapse</span>
+        <span class="chapter-description">
+          Bear Stearns stock loses 50% of its value in one week
+        </span>
+      </button>
+
+      <button
+        class="chapter-card"
+        data-scene="jpm-acquisition"
+        type="button"
+      >
+        <span class="chapter-number">04</span>
+        <span class="chapter-title">JPMorgan Acquisition</span>
+        <span class="chapter-description">
+          Bear Stearns' value is tied to the terms of an
+          emergency acquisition
+        </span>
+      </button>
+
     </nav>
 
-    <p id="state-display" class="state-display"></p>
+    <!-- Main visualization frame -->
+    <section class="visualization-section">
+
+      <div class="visualization-header">
+        <div>
+          <p id="scene-label" class="scene-label">
+            Full-period overview
+          </p>
+
+          <h2 id="scene-title">
+            Bear Stearns (NYSE:BSC): January 2006–May 2008
+          </h2>
+        </div>
+
+        <button
+          id="overview-button"
+          class="overview-button"
+          type="button"
+          hidden
+        >
+          Return to overview
+        </button>
+      </div>
+
+      <div class="visualization-layout">
+
+        <!-- D3 will construct the chart inside this SVG -->
+        <div class="chart-container">
+          <svg
+            id="chart"
+            role="img"
+            aria-label="Bear Stearns share price and analyst price targets"
+          ></svg>
+        </div>
+
+        <!-- Scene-specific information will appear here -->
+        <aside class="detail-panel">
+
+          <p class="detail-panel-label">Selected period</p>
+
+          <h3 id="detail-title">
+            The full collapse
+          </h3>
+
+          <p id="detail-text">
+            Select one of the four chapters to drill into a specific
+            stage of the story.
+          </p>
+
+          <dl class="metric-list">
+
+            <div class="metric">
+              <dt>Period</dt>
+              <dd id="period-value">Jan. 2006–May 2008</dd>
+            </div>
+
+            <div class="metric">
+              <dt>Ending share price</dt>
+              <dd id="stock-price-value">—</dd>
+            </div>
+
+            <div class="metric">
+              <dt>Median target</dt>
+              <dd id="target-value">—</dd>
+            </div>
+
+            <div class="metric">
+              <dt>Target premium</dt>
+              <dd id="premium-value">—</dd>
+            </div>
+
+          </dl>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+    <footer class="page-footer">
+      <p>
+        Source: S&amp;P Capital IQ.
+      </p>
+    </footer>
+
   </main>
 
-  <!-- Assignment-approved visualization library -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
-
-  <!-- Our own JavaScript -->
   <script src="./js/app.js"></script>
 </body>
 </html>
